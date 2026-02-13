@@ -1,26 +1,32 @@
 from appium import webdriver
 from appium.webdriver.common.appiumby import AppiumBy
 import time
+import os
+
+# Set Android SDK path programmatically
+os.environ['ANDROID_HOME'] = r'C:\Users\Saira-Infix\AppData\Local\Android\Sdk'
+os.environ['ANDROID_SDK_ROOT'] = r'C:\Users\Saira-Infix\AppData\Local\Android\Sdk'
 
 # YOUR PHONE'S CONFIGURATION
 desired_caps = {
     'platformName': 'Android',
-    'platformVersion': '12.0',          # Change to YOUR phone's Android version
-    'deviceName': 'R9YR60AR4QW',        # Your phone's ID
-    'udid': 'R9YR60AR4QW',              # MUST include this for physical device
-    'automationName': 'UiAutomator2',
-    'appPackage': 'com.android.settings',
-    'appActivity': '.Settings',
-    'noReset': True                     # Don't clear app data
+    'appium:platformVersion': '12.0',
+    'appium:deviceName': 'R9YR60AR4QW',
+    'appium:udid': 'R9YR60AR4QW',
+    'appium:automationName': 'UiAutomator2',
+    'appium:appPackage': 'com.android.settings',
+    'appium:appActivity': '.Settings',
+    'appium:noReset': True
 }
 
 def test_settings_on_phone():
     print("📱 Testing on YOUR PHYSICAL PHONE...")
     print("Phone ID: R9YR60AR4QW")
+    print(f"ANDROID_HOME set to: {os.environ.get('ANDROID_HOME')}")
     
     # Connect to Appium
     driver = webdriver.Remote(
-        'http://localhost:4723/wd/hub',
+        'http://localhost:4723',
         desired_caps
     )
     
@@ -44,7 +50,7 @@ def test_settings_on_phone():
         for i, text in enumerate(all_texts[:10]):
             print(f"  {i+1}. {text}")
         
-        # Take screenshot - Yeh aapke phone ka screenshot lega!
+        # Take screenshot
         driver.save_screenshot('my_phone_screen.png')
         print("📸 Screenshot saved: 'my_phone_screen.png'")
         
